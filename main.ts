@@ -1,5 +1,5 @@
 // One-line office joke entry — make.fun "One-Line Office Joke Laugh-Off"
-// Picks the best of 6 candidate lines by scoring each 0-2 on the judge brief's
+// Picks the best of 9 candidate lines by scoring each 0-2 on the judge brief's
 // criteria (in the brief's own order), writes the winner to /output/entry.txt,
 // then re-reads and validates the gate (1-200 chars, one line, non-blank).
 // All lines written fresh in this session. None reuses the sibling entry's
@@ -33,6 +33,13 @@ const CANDIDATES: Cand[] = [
     note: "Relatable irony, but states the complaint rather than landing a punchline; weak payoff (criterion 2)." },
   { id: "N", text: "I joined the meeting from the car park and still got asked to turn my camera on.", centre: 2, funny: 2, fresh: 2, tight: 1, lands: 2,
     note: "Most specific modern detail (camera on, from the car park); two beats make it the loosest line of the set." },
+  // --- Second pass: 3 challengers re-judged against the same brief. ---
+  { id: "S1", text: "I told my manager I need a mental health day and he scheduled it for Q3.", centre: 2, funny: 2, fresh: 2, tight: 2, lands: 2,
+    note: "Ties the leaders on points (22): manager at the centre, Q3 scheduling of a rest day is a fresh dark turn. Loses the tie-break — 72 chars vs K's 63." },
+  { id: "S2", text: "I finally reached inbox zero; it was my last day.", centre: 1, funny: 2, fresh: 2, tight: 2, lands: 2,
+    note: "Shortest line of the set (49 chars) and a clean last-word turn, but the inbox is not one of the brief's five centres (criterion 1), so it scores 1 there." },
+  { id: "S3", text: "Our team offsite is in the office next door, so nobody has to pretend to travel.", centre: 2, funny: 1, fresh: 2, tight: 1, lands: 2,
+    note: "Dry offsite irony, but the payoff is mild and the line is long; loses on criteria 2 and 4." },
 ];
 
 function score(c: Cand): number {
